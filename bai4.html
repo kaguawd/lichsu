@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm Lịch sử - Chủ nghĩa Xã hội</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+        
+        .options {
+            list-style-type: none;
+            margin-top: 10px;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+            padding: 12px 15px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #f0f8ff;
+        }
+        
+        .option.selected {
+            background-color: #e1f5fe;
+            border-color: #3498db;
+        }
+        
+        .option.correct {
+            background-color: #ffeaea;
+            border-color: #e74c3c;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .option.incorrect {
+            background-color: #f9ebeb;
+            border-color: #c0392b;
+            color: #c0392b;
+            opacity: 0.8;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            font-weight: bold;
+            margin-right: 15px;
+            background-color: #ecf0f1;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-letter {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .option.correct .option-letter {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: #c0392b;
+            color: white;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-check {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-check:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-reset {
+            background-color: #7f8c8d;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background-color: #666;
+        }
+        
+        .btn-show {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-show:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .result.success {
+            background-color: #d5f4e6;
+            color: #27ae60;
+            display: block;
+        }
+        
+        .result.error {
+            background-color: #fadbd8;
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .explanation {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .explanation h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .explanation p {
+            margin-bottom: 10px;
+        }
+        
+        .score {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Trắc nghiệm Lịch sử - Chủ nghĩa Xã hội</h1>
+        <p class="subtitle">Chọn đáp án cho mỗi câu hỏi, sau đó kiểm tra kết quả</p>
+        
+        <div id="quiz">
+            <!-- Các câu hỏi sẽ được thêm bằng JavaScript -->
+        </div>
+        
+        <div class="score" id="score-container">
+            Điểm: <span id="score">0</span>/32
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-check" id="check-btn">Kiểm tra đáp án</button>
+            <button class="btn btn-show" id="show-btn">Hiện đáp án đúng</button>
+            <button class="btn btn-reset" id="reset-btn">Làm lại</button>
+        </div>
+        
+        <div class="result" id="result-message"></div>
+        
+        <div class="explanation">
+            <h3>Hướng dẫn:</h3>
+            <p>1. Chọn một đáp án cho mỗi câu hỏi bằng cách nhấp vào lựa chọn.</p>
+            <p>2. Nhấn nút <strong>"Kiểm tra đáp án"</strong> để xem kết quả. Đáp án đúng sẽ hiện màu đỏ, đáp án sai màu bạn chọn sẽ hiện màu nâu.</p>
+            <p>3. Nhấn <strong>"Hiện đáp án đúng"</strong> để xem tất cả đáp án đúng (màu đỏ).</p>
+            <p>4. Nhấn <strong>"Làm lại"</strong> để bắt đầu lại bài trắc nghiệm.</p>
+            <p>5. Nội dung trắc nghiệm bao gồm kiến thức về lịch sử phát triển của chủ nghĩa xã hội ở Liên Xô, Đông Âu, châu Á và Mỹ Latinh.</p>
+        </div>
+        
+        <div class="footer">
+            <p>Trắc nghiệm Lịch sử - Có chức năng kiểm tra đáp án</p>
+            <p>Nguồn: Bài tập trắc nghiệm Lịch sử thế giới</p>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu câu hỏi và đáp án đúng
+        const quizData = [
+            {
+                question: "Nhận xét nào sau đây là đúng về tình hình kinh tế - xã hội các nước Đông Âu từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX?",
+                options: [
+                    "A. Phát triển, đạt nhiều thành tựu",
+                    "B. Khủng hoảng trầm trọng",
+                    "C. Phát triển xen lẫn suy thoái",
+                    "D. Phát triển thần kì"
+                ],
+                correct: 0
+            },
+            {
+                question: "Quốc gia nào sau đây ở châu Á chọn con đường phát triển lên chủ nghĩa xã hội?",
+                options: [
+                    "A. Trung Quốc.",
+                    "B. Nhật Bản.",
+                    "C. Thái Lan.",
+                    "D. Hàn Quốc."
+                ],
+                correct: 0
+            },
+            {
+                question: "Quốc gia nào sau đây ở khu vực Đông Nam Á chọn con đường phát triển lên chủ nghĩa xã hội?",
+                options: [
+                    "A. Việt Nam.",
+                    "B. Inđônêxia.",
+                    "C. Thái Lan.",
+                    "D. Philippin."
+                ],
+                correct: 0
+            },
+            {
+                question: "Quốc gia nào sau đây ở Mĩ la tinh chọn con đường phát triển lên chủ nghĩa xã hội?",
+                options: [
+                    "A. Cuba.",
+                    "B. Braxin.",
+                    "C. Áchentina.",
+                    "D. Mêhicô."
+                ],
+                correct: 0
+            },
+            {
+                question: "Trong những năm 1944-1945, ở Đông Âu, quốc gia nào sau đây đã thành lập chính quyền dân chủ nhân dân?",
+                options: [
+                    "A. Hà Lan.",
+                    "B. Trung Quốc.",
+                    "C. Bun-ga-ri.",
+                    "D. Liên Xô."
+                ],
+                correct: 2
+            },
+            {
+                question: "Nhiệm vụ chủ yếu của các nước Đông Âu từ năm 1950 đến đầu những năm 70 của thế kỉ XX là",
+                options: [
+                    "A. xây dựng chủ nghĩa xã hội.",
+                    "B. lật đổ chế độ quân chủ chuyên chế.",
+                    "C. đánh bại chủ nghĩa phát xít.",
+                    "D. lật đổ chế độ thực dân kiểu mới."
+                ],
+                correct: 0
+            },
+            {
+                question: "Tháng 12-1975, nhà nước nào sau đây được thành lập và đi lên xây dựng chủ nghĩa xã hội?",
+                options: [
+                    "A. Cộng hòa nhân dân Trung Hoa.",
+                    "B. Cộng hòa Inđônêxia.",
+                    "C. Cộng hòa Dân chủ nhân dân Lào.",
+                    "D. Cộng hòa Nhân dân Campuchia."
+                ],
+                correct: 3
+            },
+            {
+                question: "Chính sách đối ngoại của Trung Quốc từ những năm 80 của thế kỉ XX là",
+                options: [
+                    "A. thiết lập quanệ đối tác chiến lược với tất cả các quốc gia",
+                    "B. thực hiện chính sách cấm vận đối với khu vực Đông Nam Á.",
+                    "C. đa dạng hóa, đa phương hóa trong quan hệ với các nước.",
+                    "D. bắt tay với Mĩ chống lại Liên Xô và các nước Tây Âu."
+                ],
+                correct: 2
+            },
+            {
+                question: "Mục tiêu chủ yếu của công cuộc cải cách, mở cửa ở Trung Quốc (1978) là",
+                options: [
+                    "A. đưa Trung Quốc thành quốc gia giàu mạnh, dân chủ, văn minh.",
+                    "B. mở rộng quan hệ hợp tác toàn diện với các nước tư bản phát triển.",
+                    "C. hoàn thành triệt để cuộc cách mạng dân tộc dân chủ nhân dân.",
+                    "D. phát triển kinh tế xã hội chủ nghĩa do Nhà nước nắm độc quyền"
+                ],
+                correct: 0
+            },
+            {
+                question: "Trước chiến tranh thế giới II, quốc gia duy nhất đi theo con đường xã hội chủ nghĩa là",
+                options: [
+                    "A. Lào.",
+                    "B. Trung Quốc.",
+                    "C. Liên Xô.",
+                    "D. Việt Nam."
+                ],
+                correct: 2
+            },
+            {
+                question: "Trong những năm 1944-1945, quốc gia nào sau đây ở Đông Âu thành lập chính quyền dân chủ nhân dân?",
+                options: [
+                    "A. Ba Lan.",
+                    "B. Angiêri.",
+                    "C. Cu Ba.",
+                    "D. Nhật Bản."
+                ],
+                correct: 0
+            },
+            {
+                question: "Năm 1948, ở châu Á, quốc gia nào sau đây đi lên xây dựng chủ nghĩa xã hội?",
+                options: [
+                    "A. Triều Tiên.",
+                    "B. Cu Ba.",
+                    "C. Việt Nam.",
+                    "D. Lào."
+                ],
+                correct: 0
+            },
+            {
+                question: "Năm 1949, ở châu Á, quốc gia nào sau đây đi lên xây dựng chủ nghĩa xã hội?",
+                options: [
+                    "A. Triều Tiên.",
+                    "B. Cu Ba.",
+                    "C. Trung Quốc.",
+                    "D. Lào."
+                ],
+                correct: 2
+            },
+            {
+                question: "Trong công cuộc cải cách, mở cửa (12/1978), Trung Quốc xác định lấy phát triển lĩnh vực nào làm trung tâm?",
+                options: [
+                    "A. kinh tế",
+                    "B. chính trị",
+                    "C. quân sự",
+                    "D. văn hóa"
+                ],
+                correct: 0
+            },
+            {
+                question: "Trong 30 năm thực hiện đường lối cải cách (1978 - 2008), Trung Quốc đã đạt được thành tựu nào sau đây về kinh tế?",
+                options: [
+                    "A. Là quốc gia thứ ba thế giới có tàu và người bay vào vĩ trụ",
+                    "B. Thiết lập được quan hệ đối ngoại với hầu hết các quốc gia",
+                    "C. Là cường quốc xuất khẩu vũ khí và trang thiết bị quân sự",
+                    "D. Là quốc gia có tốc độ phát triển kinh tế nhanh nhất thế giới."
+                ],
+                correct: 3
+            },
+            {
+                question: "Sự ra đời của quốc gia nào sau đây đã mở rộng không gian địa lý của chủ nghĩa xã hội sang khu vực Mĩ Latinh?",
+                options: [
+                    "A. Thái Lan.",
+                    "B. Cuba.",
+                    "C. Ấn Độ.",
+                    "D. Iran."
+                ],
+                correct: 1
+            },
+            {
+                question: "Năm 2010, ở châu Á, quốc gia nào sau đây có quy mô kinh tế lớn thứ hai thế giới?",
+                options: [
+                    "A. Trung Quốc.",
+                    "B. Ấn Độ.",
+                    "C. Anh.",
+                    "D. Pháp."
+                ],
+                correct: 0
+            },
+            {
+                question: "Trong những năm 1944-1945, các nước Đông Âu nổi dậy giành chính quyền xuất phát từ điều kiện khách quan thuận lợi nào sau đây?",
+                options: [
+                    "A. Phát xít Nhật đã bị tiêu diệt hoàn toàn.",
+                    "B. Chiến tranh thế giới II lan rộng sang châu Á",
+                    "C. Khối Đồng minh chống phát xít được thành lập.",
+                    "D. Thất bại của chủ nghĩa phát xít ở châu Âu."
+                ],
+                correct: 3
+            },
+            {
+                question: "Quốc gia nào sau đây thành lập nhà nước dân chủ nhân dân ở Đông Âu trong giai đoạn 1945-1949?",
+                options: [
+                    "A. Trung Quốc.",
+                    "B. Ấn Độ.",
+                    "C. Hà Lan.",
+                    "D. Nam Tư."
+                ],
+                correct: 3
+            },
+            {
+                question: "Nguyên nhân khách quan đẫn đến sự sụp đổ chủ nghĩa xã hội ở Liên Xô và Đông Âu là",
+                options: [
+                    "A. đường lối lãnh đạo chủ quan, duy ý chí.",
+                    "B. chưa khai thác tốt thành tựu khoa học kĩ thuật.",
+                    "C. công cuộc cải tổ đất nước có nhiều sai lầm.",
+                    "D. sự chống phá quyết liệt của các thế lực thù địch."
+                ],
+                correct: 3
+            },
+            {
+                question: "Một trong những nguyên nhân chủ quan đẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là",
+                options: [
+                    "A. sự chống phá của các thế lực thù địch.",
+                    "B. đường lối lãnh đạo chủ quan, duy ý chí.",
+                    "C. không chịu tiến hành cải tổ đất nước",
+                    "D. niềm tin của các tầng lớp nhân dân suy giảm"
+                ],
+                correct: 1
+            },
+            {
+                question: "Về chính trị, công cuộc cải cách mở cửa của Trung Quốc (1978) đạt được thành tựu nổi bật nào sau đây?",
+                options: [
+                    "A. Xây dựng được hệ thống lí luận chủ nghĩa xã hội đặc sắc Trung Quốc.",
+                    "B. Duy trì được tốc độ tăng trưởng kinh tế cao liên tục trong nhiều năm",
+                    "C. Đời sống các tầng lớp nhân dân ngày càng được cải thiện và nâng cao.",
+                    "D. Trở thành cường quốc về xuất khẩu vũ khí và trong thiết bị quân sự"
+                ],
+                correct: 0
+            },
+            {
+                question: "Một trong những khó khăn của Cuba trong công cuộc xây dựng chủ nghĩa xã hội từ 1991 đến nay là",
+                options: [
+                    "A. lệnh cấm vận kéo dài của Mĩ và phương Tây.",
+                    "B. sự chống phá quyết liệt của các thế lực thù địch.",
+                    "C. mô hình kinh tế tập trung bao cấp kém hiệu quả.",
+                    "D. mâu thuẫn sắc tộc, tôn giáo không thể điều hòa"
+                ],
+                correct: 0
+            },
+            {
+                question: "Trong những năm 1944 - 1949, nhân dân các nước ở khu vực nào sau đây nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân?",
+                options: [
+                    "A. Tây Âu.",
+                    "B. Đông Âu.",
+                    "C. Châu Phi.",
+                    "D. Mĩ La-tinh."
+                ],
+                correct: 1
+            },
+            {
+                question: "Từ năm 1991 đến nay, nhân dân một số nước ở khu vực nào sau đây tiến hành cải cách, đổi mới, kiên định con đường xã hội chủ nghĩa?",
+                options: [
+                    "A. Châu Á.",
+                    "B. Bắc Phi.",
+                    "C. Tây Âu.",
+                    "D. Nam Phi."
+                ],
+                correct: 0
+            },
+            {
+                question: "Tháng 12-1978, quốc gia nào sau đây thực hiện công cuộc cải cách, mở cửa, đạt được thành tựu to lớn về kinh tế xã hội?",
+                options: [
+                    "A. Liên Xô.",
+                    "B. Cu-ba.",
+                    "C. Ấn Độ.",
+                    "D. Trung Quốc."
+                ],
+                correct: 3
+            },
+            {
+                question: "Từ năm 1991 đến nay, quốc gia nào sau đây không xây dựng chủ nghĩa xã hội?",
+                options: [
+                    "A. Trung Quốc.",
+                    "B. Cuba.",
+                    "C. Ấn Độ.",
+                    "D. Việt Nam."
+                ],
+                correct: 2
+            },
+            {
+                question: "Năm 1999, Trung Quốc đã thu hồi chủ quyền đối với vùng lãnh thổ nào sau đây?",
+                options: [
+                    "A. Ma Cao.",
+                    "B. Thượng Hải.",
+                    "C. Đài Loan.",
+                    "D. Hồng Kông."
+                ],
+                correct: 0
+            },
+            {
+                question: "Từ năm 1976 đến nay, nhân dân Việt Nam thực hiện nhiệm vụ chiến lược nào sau đây?",
+                options: [
+                    "A. Xây dựng chủ nghĩa xã hội.",
+                    "B. Kháng chiến chống Pháp.",
+                    "C. Kháng chiến chống Mĩ.",
+                    "D. Giải phóng dân tộc."
+                ],
+                correct: 0
+            },
+            {
+                question: "Thắng lợi của Hồng quân Liên Xô trong những năm 1944 - 1945 đã tạo điều kiện cho sự ra đời của nhà nước dân chủ nhân dân ở các nước",
+                options: [
+                    "A. Đông Âu.",
+                    "B. Tây Âu.",
+                    "C. Nam Âu.",
+                    "D. Bắc Âu."
+                ],
+                correct: 0
+            },
+            {
+                question: "Miền Bắc Việt Nam tiến lên xây dựng chủ nghĩa xã hội sau thắng lợi của",
+                options: [
+                    "A. cuộc kháng chiến chống thực dân Pháp năm 1954.",
+                    "B. Hiệp định Pari về Việt Nam được kí kết năm 1973.",
+                    "C. cuộc kháng chiến chống Mĩ và tay sai năm 1975.",
+                    "D. quá trình thống nhất hai miền Nam - Bắc năm 1976."
+                ],
+                correct: 0
+            },
+            {
+                question: "Trong những năm 1945 - 1949, nhân dân các nước Đông Âu hoàn thành một trong những nhiệm vụ nào sau đây?",
+                options: [
+                    "A. điện khí hóa toàn quốc.",
+                    "B. đổi mới đất nước.",
+                    "C. kháng chiến chống Mĩ.",
+                    "D. quốc hữu hóa nhà máy."
+                ],
+                correct: 3
+            }
+        ];
+
+        // Biến toàn cục
+        let userAnswers = new Array(quizData.length).fill(null);
+        let isChecked = false;
+        let score = 0;
+
+        // Hàm tạo nội dung câu hỏi
+        function loadQuiz() {
+            const quizContainer = document.getElementById('quiz');
+            
+            quizData.forEach((item, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.id = `question-${index}`;
+                
+                // Tạo số câu hỏi
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = `Câu ${index + 1}:`;
+                
+                // Tạo nội dung câu hỏi
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = item.question;
+                
+                // Tạo danh sách đáp án
+                const optionsList = document.createElement('ul');
+                optionsList.className = 'options';
+                
+                item.options.forEach((option, optionIndex) => {
+                    const optionItem = document.createElement('li');
+                    optionItem.className = 'option';
+                    optionItem.dataset.questionIndex = index;
+                    optionItem.dataset.optionIndex = optionIndex;
+                    
+                    // Tạo chữ cái đáp án (A, B, C, D)
+                    const optionLetter = document.createElement('span');
+                    optionLetter.className = 'option-letter';
+                    optionLetter.textContent = option.charAt(0);
+                    
+                    // Nội dung đáp án
+                    const optionText = document.createTextNode(option.substring(2));
+                    
+                    optionItem.appendChild(optionLetter);
+                    optionItem.appendChild(optionText);
+                    optionsList.appendChild(optionItem);
+                });
+                
+                // Thêm các phần vào câu hỏi
+                questionElement.appendChild(questionNumber);
+                questionElement.appendChild(questionText);
+                questionElement.appendChild(optionsList);
+                
+                // Thêm câu hỏi vào container
+                quizContainer.appendChild(questionElement);
+            });
+            
+            // Thêm sự kiện click cho các đáp án
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (isChecked) return; // Không cho chọn nếu đã kiểm tra
+                    
+                    const questionIndex = parseInt(this.dataset.questionIndex);
+                    const optionIndex = parseInt(this.dataset.optionIndex);
+                    
+                    // Xóa lớp selected từ tất cả các option trong cùng câu hỏi
+                    const questionElement = document.getElementById(`question-${questionIndex}`);
+                    questionElement.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Thêm lớp selected cho option được chọn
+                    this.classList.add('selected');
+                    
+                    // Lưu câu trả lời của người dùng
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Kích hoạt nút kiểm tra nếu tất cả câu hỏi đã được trả lời
+                    checkAllAnswered();
+                });
+            });
+        }
+
+        // Kiểm tra xem tất cả câu hỏi đã được trả lời chưa
+        function checkAllAnswered() {
+            const allAnswered = userAnswers.every(answer => answer !== null);
+            const checkBtn = document.getElementById('check-btn');
+            checkBtn.disabled = !allAnswered;
+            
+            if (allAnswered) {
+                checkBtn.style.cursor = 'pointer';
+                document.getElementById('result-message').textContent = "Bạn đã trả lời tất cả các câu hỏi. Nhấn 'Kiểm tra đáp án' để xem kết quả.";
+                document.getElementById('result-message').className = 'result success';
+            } else {
+                checkBtn.style.cursor = 'not-allowed';
+                document.getElementById('result-message').textContent = "Vui lòng trả lời tất cả các câu hỏi trước khi kiểm tra.";
+                document.getElementById('result-message').className = 'result error';
+            }
+        }
+
+        // Kiểm tra đáp án
+        function checkAnswers() {
+            if (!userAnswers.every(answer => answer !== null)) {
+                document.getElementById('result-message').textContent = "Vui lòng trả lời tất cả các câu hỏi trước khi kiểm tra.";
+                document.getElementById('result-message').className = 'result error';
+                return;
+            }
+            
+            isChecked = true;
+            score = 0;
+            
+            // Đánh dấu đáp án đúng và sai
+            quizData.forEach((item, index) => {
+                const questionElement = document.getElementById(`question-${index}`);
+                const options = questionElement.querySelectorAll('.option');
+                
+                // Đánh dấu đáp án đúng
+                options[item.correct].classList.add('correct');
+                
+                // Đánh dấu đáp án sai nếu người dùng chọn sai
+                if (userAnswers[index] !== null && userAnswers[index] !== item.correct) {
+                    options[userAnswers[index]].classList.add('incorrect');
+                }
+                
+                // Tính điểm
+                if (userAnswers[index] === item.correct) {
+                    score++;
+                }
+            });
+            
+            // Hiển thị điểm
+            document.getElementById('score').textContent = score;
+            document.getElementById('score-container').style.display = 'block';
+            
+            // Hiển thị thông báo kết quả
+            const percentage = (score / quizData.length) * 100;
+            let message = `Bạn đã trả lời đúng ${score}/${quizData.length} câu (${percentage.toFixed(1)}%)`;
+            
+            if (percentage >= 80) {
+                message += " - Xuất sắc!";
+            } else if (percentage >= 60) {
+                message += " - Khá tốt!";
+            } else if (percentage >= 40) {
+                message += " - Cần cố gắng thêm!";
+            } else {
+                message += " - Hãy ôn tập lại nhé!";
+            }
+            
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-message').className = 'result success';
+            
+            // Vô hiệu hóa các đáp án để không thể chọn sau khi kiểm tra
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.cursor = 'default';
+            });
+            
+            // Vô hiệu hóa nút kiểm tra
+            document.getElementById('check-btn').disabled = true;
+        }
+
+        // Hiện tất cả đáp án đúng
+        function showAllCorrectAnswers() {
+            isChecked = true;
+            
+            quizData.forEach((item, index) => {
+                const questionElement = document.getElementById(`question-${index}`);
+                const options = questionElement.querySelectorAll('.option');
+                
+                // Xóa tất cả các lớp trước đó
+                options.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Đánh dấu đáp án đúng
+                options[item.correct].classList.add('correct');
+                
+                // Đánh dấu đáp án người dùng đã chọn (nếu có)
+                if (userAnswers[index] !== null) {
+                    options[userAnswers[index]].classList.add('selected');
+                }
+            });
+            
+            // Vô hiệu hóa các đáp án để không thể chọn
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.cursor = 'default';
+            });
+            
+            // Vô hiệu hóa nút kiểm tra
+            document.getElementById('check-btn').disabled = true;
+            
+            document.getElementById('result-message').textContent = "Tất cả đáp án đúng đã được hiển thị (màu đỏ).";
+            document.getElementById('result-message').className = 'result success';
+        }
+
+        // Reset bài trắc nghiệm
+        function resetQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            isChecked = false;
+            score = 0;
+            
+            // Xóa tất cả các lớp
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                option.style.cursor = 'pointer';
+            });
+            
+            // Reset điểm
+            document.getElementById('score').textContent = '0';
+            document.getElementById('score-container').style.display = 'none';
+            
+            // Reset thông báo
+            document.getElementById('result-message').textContent = '';
+            document.getElementById('result-message').className = 'result';
+            
+            // Kích hoạt lại các đáp án
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.cursor = 'pointer';
+            });
+            
+            // Reset nút kiểm tra
+            document.getElementById('check-btn').disabled = true;
+            document.getElementById('check-btn').style.cursor = 'not-allowed';
+        }
+
+        // Gọi hàm khi trang được tải
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuiz();
+            
+            // Gán sự kiện cho các nút
+            document.getElementById('check-btn').addEventListener('click', checkAnswers);
+            document.getElementById('show-btn').addEventListener('click', showAllCorrectAnswers);
+            document.getElementById('reset-btn').addEventListener('click', resetQuiz);
+            
+            // Vô hiệu hóa nút kiểm tra ban đầu
+            document.getElementById('check-btn').disabled = true;
+        });
+    </script>
+</body>
+</html>
